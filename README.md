@@ -66,7 +66,7 @@ CPP_AT_CALLBACK(ATConfigCallback) {
 }
 
 ATCommandDef_t def = {
-    .command = "+CONFIG",
+    .command = "CONFIG",
     .min_args = 0,
     .max_args = 0,
     .help_string = "AT+CONFIG=<at_config_mode>: Set the value of at_config_mode.\r\n",
@@ -107,7 +107,7 @@ bool CommsManager::ATConfigCallback(CPP_AT_CALLBACK_ARGS) {
 
 // Note that instance_of_comms_manager is a CommsManager instance.
 ATCommandDef_t def = {
-    .command = "+CONFIG",
+    .command = "CONFIG",
     .min_args = 0,
     .max_args = 0,
     .help_string = "AT+CONFIG=<at_config_mode>: Set the value of at_config_mode.\r\n",

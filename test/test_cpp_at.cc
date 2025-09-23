@@ -33,7 +33,7 @@ CPP_AT_CALLBACK(Callback2)
 TEST(CppAT, SingleATCommand)
 {
     CppAT::ATCommandDef_t at_command_list[] = {
-        {.command = "+TEST",
+        {.command = "TEST",
          .min_args = 0,
          .max_args = 1,
          .help_string = "This is a test.",
@@ -42,12 +42,12 @@ TEST(CppAT, SingleATCommand)
     ASSERT_EQ(parser.GetNumATCommands(), 2); // HELP command automatically added.
 
     // Looking up a fake command should fail.
-    ASSERT_TRUE(parser.LookupATCommand("+Blah") == nullptr);
+    ASSERT_TRUE(parser.LookupATCommand("Blah") == nullptr);
 
     // Looking up a real command should work.
-    const CppAT::ATCommandDef_t *returned_command = parser.LookupATCommand("+TEST");
+    const CppAT::ATCommandDef_t *returned_command = parser.LookupATCommand("TEST");
     ASSERT_NE(returned_command, nullptr);
-    ASSERT_TRUE(returned_command->command.compare("+TEST") == 0);
+    ASSERT_TRUE(returned_command->command.compare("TEST") == 0);
     callback1_was_called = false;
     std::string_view args[] = {{"arg1"}, {"arg2"}};
     uint16_t num_args = 2;
@@ -60,12 +60,12 @@ CppAT BuildExampleParser1()
 {
     uint16_t num_at_commands = 2;
     CppAT::ATCommandDef_t at_command_list[] = {
-        {.command = "+TEST",
+        {.command = "TEST",
          .min_args = 0,
          .max_args = 1,
          .help_string = "This is a test.",
          .callback = Callback1},
-        {.command = "+CFG",
+        {.command = "CFG",
          .min_args = 1,
          .max_args = 3,
          .help_string = "Configuration. Takes between 1 and 3 arguments.",
@@ -87,12 +87,12 @@ TEST(CppAT, TwoATCommands)
     ASSERT_EQ(parser.GetNumATCommands(), 3);
 
     // Looking up a fake command should fail.
-    ASSERT_TRUE(parser.LookupATCommand("+Potatoes") == nullptr);
+    ASSERT_TRUE(parser.LookupATCommand("Potatoes") == nullptr);
 
     // Looking up real command 1 should work.
-    const CppAT::ATCommandDef_t *returned_command = parser.LookupATCommand("+TEST");
+    const CppAT::ATCommandDef_t *returned_command = parser.LookupATCommand("TEST");
     ASSERT_NE(returned_command, nullptr);
-    ASSERT_TRUE(returned_command->command.compare("+TEST") == 0);
+    ASSERT_TRUE(returned_command->command.compare("TEST") == 0);
     callback1_was_called = false;
     std::string_view args1[] = {"arg1", "arg2"};
     uint16_t num_args1 = 2;
@@ -101,9 +101,9 @@ TEST(CppAT, TwoATCommands)
     ASSERT_TRUE(returned_command->help_string.compare("This is a test.") == 0);
 
     // Looking up real command 2 should work.
-    returned_command = parser.LookupATCommand("+CFG");
+    returned_command = parser.LookupATCommand("CFG");
     ASSERT_NE(returned_command, nullptr);
-    ASSERT_TRUE(returned_command->command.compare("+CFG") == 0);
+    ASSERT_TRUE(returned_command->command.compare("CFG") == 0);
     callback2_was_called = false;
     std::string_view args2[] = {"arg1", "arg2"};
     uint16_t num_args2 = 2;
@@ -134,7 +134,7 @@ TEST(CppAT, RejectMessageWithCommandTooLong)
 {
     // Build a parser that contains a command that is too long.
     CppAT::ATCommandDef_t at_command_list[] = {
-        {.command = "+HIHIHIHIHIHIHIHIHIHITOOLONGLALALALALALAALALALALAAAA"}};
+        {.command = "HIHIHIHIHIHIHIHIHIHITOOLONGLALALALALALAALALALALAAAA"}};
     CppAT parser = CppAT(at_command_list, sizeof(at_command_list) / sizeof(at_command_list[0]));
     ASSERT_FALSE(parser.is_valid);
 
@@ -293,7 +293,7 @@ CPP_AT_CALLBACK(MustBePotatoBacon)
 CppAT BuildPotatoBaconParser()
 {
     CppAT::ATCommandDef_t at_command_list[] = {
-        {.command = "+POTATOBACON",
+        {.command = "POTATOBACON",
          .min_args = 1,
          .max_args = 2,
          .help_string = "Acceptable args are \"potato\" or \" potato,bacon\".",
@@ -322,7 +322,7 @@ CPP_AT_CALLBACK(PickyOpCallback)
 TEST(CppAT, PickyOpCallback)
 {
     CppAT::ATCommandDef_t at_command_list[] = {
-        {.command = "+PICKYOP",
+        {.command = "PICKYOP",
          .min_args = 0,
          .max_args = 100,
          .help_string = "Doot doot whatever but make the op ' ' or '?'.",
@@ -352,7 +352,7 @@ CPP_AT_CALLBACK(StoreArgsCallback)
 CppAT BuildStoreArgParser()
 {
     CppAT::ATCommandDef_t at_command_list[] = {
-        {.command = "+STORE",
+        {.command = "STORE",
          .min_args = 0,
          .max_args = 50,
          .help_string = "Stores all arguments it receives.",
@@ -501,28 +501,28 @@ CPP_AT_CALLBACK(Test1Callback)
 }
 
 static const CppAT::ATCommandDef_t const_at_command_list[] = {
-    {.command_buf = "+TEST1",
+    {.command_buf = "TEST1",
      .min_args = 0,
      .max_args = 2,
      .help_string_buf = "Doot doot help string.",
      .callback = Test1Callback},
-    {.command_buf = "+TEST2",
+    {.command_buf = "TEST2",
      .min_args = 1,
      .help_string_buf = "TEST2 help string."}};
 TEST(CppAT, ConstATCommandList)
 {
     CppAT parser = CppAT(const_at_command_list, 2, true);
-    const CppAT::ATCommandDef_t *command = parser.LookupATCommand("+TEST1");
+    const CppAT::ATCommandDef_t *command = parser.LookupATCommand("TEST1");
     ASSERT_NE(command, nullptr);
     ASSERT_EQ(command->help_string.compare("Doot doot help string."), 0);
-    ASSERT_EQ(command->command.compare("+TEST1"), 0);
+    ASSERT_EQ(command->command.compare("TEST1"), 0);
     test1callback_called = false;
     ASSERT_TRUE(parser.ParseMessage("AT+TEST1=arg1,arg2"));
     ASSERT_TRUE(test1callback_called);
 
-    command = parser.LookupATCommand("+TEST2");
+    command = parser.LookupATCommand("TEST2");
     ASSERT_NE(command, nullptr);
     ASSERT_EQ(command->help_string.compare("TEST2 help string."), 0);
-    ASSERT_EQ(command->command.compare("+TEST2"), 0);
+    ASSERT_EQ(command->command.compare("TEST2"), 0);
     ASSERT_FALSE(parser.ParseMessage("AT+TEST2?"));
 }

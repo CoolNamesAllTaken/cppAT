@@ -6,7 +6,7 @@
 /**
  * Initialize static const member variables.
  */
-const char CppAT::kATPrefix[] = "AT";
+const char CppAT::kATPrefix[] = "AT+";
 const uint16_t CppAT::kATPrefixLen = sizeof(CppAT::kATPrefix) - 1; // Remove EOS character.
 const char CppAT::kATAllowedOpChars[] = "? =\r\n";                 // NOTE: these delimit the end of a command!
 const char CppAT::kATMessageEndStr[] = "\r\n";
@@ -55,7 +55,7 @@ bool CppAT::SetATCommandList(const ATCommandDef_t *at_command_list_in, uint16_t 
         const ATCommandDef_t &command_in = at_command_list_in[i];
         at_command_list_[i] = command_in;
     }
-    // Add in +HELP command.
+    // Add in HELP command.
 
     // Copy string_view contents into buffers and remap string_views so that the at_command_list_ doesn't have broken
     // references when stuff goes out of scope after initialization.
@@ -120,7 +120,7 @@ const CppAT::ATCommandDef_t *CppAT::LookupATCommand(std::string_view command)
             return &def;
         }
     }
-    if (command.compare(0, kATCommandMaxLen, "+HELP") == 0)
+    if (command.compare(0, kATCommandMaxLen, "HELP") == 0)
     {
         return &at_help_command;
     }
