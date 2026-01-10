@@ -10,6 +10,8 @@ const char CppAT::kATPrefix[] = "AT+";
 const uint16_t CppAT::kATPrefixLen = sizeof(CppAT::kATPrefix) - 1; // Remove EOS character.
 const char CppAT::kATAllowedOpChars[] = "? =\r\n";                 // NOTE: these delimit the end of a command!
 const char CppAT::kATMessageEndStr[] = "\r\n";
+const char CppAT::kDefaultATCommandString[] = "Command string not set.";
+const char CppAT::kDefaultHelpString[] = "Help string not set.";
 
 /**
  * Public Functions
@@ -67,15 +69,6 @@ bool CppAT::SetATCommandList(const ATCommandDef_t *at_command_list_in, uint16_t 
                           i, kATCommandMaxLen);
             return false;
         }
-        strncpy(at_command_list_[i].command_buf, at_command_list_[i].command.data(),
-                at_command_list_[i].command.length());
-        // Add EOS character to be extra safe.
-        at_command_list_[i].command_buf[at_command_list_[i].command.length()] = '\0';
-        // Remap string_view.
-        at_command_list_[i].command = std::string_view(at_command_list_[i].command_buf);
-
-        // Remap string_view.
-        at_command_list_[i].help_string = std::string_view(at_command_list_[i].help_string_buf);
     }
 
     at_command_list_ro_ = at_command_list_;

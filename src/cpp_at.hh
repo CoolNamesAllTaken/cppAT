@@ -22,15 +22,15 @@ public:
     static constexpr char kArgDelimiter = ',';
     static constexpr uint16_t kMaxNumArgs = CPP_AT_MAX_NUM_ARGS;
     static const char kATMessageEndStr[];
+    static const char kDefaultATCommandString[];
+    static const char kDefaultHelpString[];
 
     struct ATCommandDef_t
     {
-        char command_buf[kATCommandMaxLen + 1] = ""; // leave room for '\0'
-        std::string_view command = {command_buf};    // Letters that come after the "AT+" prefix.
-        uint16_t min_args = 0;                       // Minimum number of arguments to expect after AT+<command>.
-        uint16_t max_args = 100;                     // Maximum number of arguments to expect after AT+<command>.
-        const char *help_string_buf = nullptr;       // Text to print when listing available AT commands.
-        std::string_view help_string = {help_string_buf};
+        std::string_view command = {kDefaultATCommandString}; // Letters that come after the "AT+" prefix.
+        uint16_t min_args = 0;                                // Minimum number of arguments to expect after AT+<command>.
+        uint16_t max_args = 100;                              // Maximum number of arguments to expect after AT+<command>.
+        std::string_view help_string = {kDefaultHelpString};
         std::function<void(void)> help_callback = nullptr; // Optional function to use for printing help string instead of help_string.
         std::function<bool(const ATCommandDef_t &, char, const std::string_view[], uint16_t)> callback =
             nullptr; // Function to call with list of arguments when an AT command is received.
@@ -166,10 +166,10 @@ public:
 
     bool ATHelpCallback(const ATCommandDef_t &def, char op, const std::string_view args[], uint16_t num_args);
     const ATCommandDef_t at_help_command = {
-        .command_buf = "+HELP",
+        .command = "+HELP",
         .min_args = 0,
         .max_args = 0,
-        .help_string_buf = "Display this menu.\r\n",
+        .help_string = "Display this menu.\r\n",
         .callback = std::bind(&CppAT::ATHelpCallback, this, std::placeholders::_1, std::placeholders::_2,
                               std::placeholders::_3, std::placeholders::_4)};
 
