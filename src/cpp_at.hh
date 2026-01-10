@@ -18,7 +18,6 @@ public:
     static const char kATPrefix[];
     static const uint16_t kATPrefixLen;
     static const char kATAllowedOpChars[];
-    static constexpr uint16_t kHelpStringMaxLen = CPP_AT_HELP_STR_MAX_LEN;
     static constexpr uint16_t kArgMaxLen = CPP_AT_ARG_MAX_LEN;
     static constexpr char kArgDelimiter = ',';
     static constexpr uint16_t kMaxNumArgs = CPP_AT_MAX_NUM_ARGS;
@@ -30,8 +29,7 @@ public:
         std::string_view command = {command_buf};    // Letters that come after the "AT+" prefix.
         uint16_t min_args = 0;                       // Minimum number of arguments to expect after AT+<command>.
         uint16_t max_args = 100;                     // Maximum number of arguments to expect after AT+<command>.
-        char help_string_buf[kHelpStringMaxLen + 1] =
-            "Help string not defined."; // Text to print when listing available AT commands.
+        const char *help_string_buf = nullptr;       // Text to print when listing available AT commands.
         std::string_view help_string = {help_string_buf};
         std::function<void(void)> help_callback = nullptr; // Optional function to use for printing help string instead of help_string.
         std::function<bool(const ATCommandDef_t &, char, const std::string_view[], uint16_t)> callback =

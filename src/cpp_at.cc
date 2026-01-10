@@ -74,16 +74,6 @@ bool CppAT::SetATCommandList(const ATCommandDef_t *at_command_list_in, uint16_t 
         // Remap string_view.
         at_command_list_[i].command = std::string_view(at_command_list_[i].command_buf);
 
-        if (at_command_list_[i].help_string.length() > kHelpStringMaxLen)
-        {
-            cpp_at_printf("CppAT::SetATCommandList: Help String for CommandDef %d exceeds maximum length %d.\r\n", i,
-                          kHelpStringMaxLen);
-            return false;
-        }
-        strncpy(at_command_list_[i].help_string_buf, at_command_list_[i].help_string.data(),
-                at_command_list_[i].help_string.length());
-        // Add EOS character to be extra safe.
-        at_command_list_[i].help_string_buf[at_command_list_[i].help_string.length()] = '\0';
         // Remap string_view.
         at_command_list_[i].help_string = std::string_view(at_command_list_[i].help_string_buf);
     }
